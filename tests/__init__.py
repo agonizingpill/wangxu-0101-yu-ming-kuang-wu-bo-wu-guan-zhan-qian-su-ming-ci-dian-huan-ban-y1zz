@@ -64,7 +64,10 @@ class GalleryTest(unittest.TestCase):
         })
 
     def count(self, table):
-        allowed = {"label_lookups", "lookup_hits", "visitor_referrals", "catalog_changes"}
+        allowed = {
+            "label_lookups", "lookup_hits", "visitor_referrals", "catalog_changes",
+            "cabinet_labels", "print_batches", "label_plan_runs", "label_plan_entries",
+        }
         if table not in allowed:
             raise ValueError("Fixture count only supports known audit tables")
         with transaction(self.path, write=False) as conn:

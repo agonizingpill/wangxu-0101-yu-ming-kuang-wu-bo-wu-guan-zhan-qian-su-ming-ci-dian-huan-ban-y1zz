@@ -1,5 +1,5 @@
 """Transport-independent operations available at the three museum desks."""
-from domain import cabinet_catalog, custody_moves, glossary, handover, visitor_ledger, visitor_search
+from domain import cabinet_catalog, custody_moves, glossary, handover, label_print, visitor_ledger, visitor_search
 
 PUBLIC = {"admin", "operator", "viewer"}
 STAFF = {"admin", "operator"}
@@ -35,9 +35,13 @@ OPERATIONS = {
     "recent-searches": (visitor_ledger.desk_recent, STAFF),
     "print-directions": (visitor_ledger.confirm_hit, STAFF),
     "read-directions": (visitor_ledger.directions, PUBLIC),
+    "plan-hall-labels": (label_print.plan_hall, OPERATOR),
+    "read-hall-plan": (label_print.read_plan, STAFF),
+    "print-hall-labels": (label_print.print_hall, OPERATOR),
+    "remove-label": (label_print.remove_label, STAFF),
 }
 
 NO_REPLAY = {
     "browse-cabinets", "specimen-history", "inspect-move", "inspect-edition", "edition-delta", "check-handover",
-    "verify-handoff", "edition-registry", "search-preview", "preview-successor", "compare-visitor-impact", "read-search", "recent-searches", "read-directions",
+    "verify-handoff", "edition-registry", "search-preview", "preview-successor", "compare-visitor-impact", "read-search", "recent-searches", "read-directions", "read-hall-plan",
 }

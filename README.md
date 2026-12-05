@@ -25,4 +25,4 @@ Python 3.11.2，依赖标准库。默认 Docker 为 API、网关、工作进程�
 5. 标本收进柜间移交箱后，在线只显示待展。第二工位验封，在 `CAB-A20` 重新获当前现场状态。
 6. 新请求按 rainbow lamp 查到新柜，经二次确认得前台方向单。后来闭厅或变版都会标记旧方向单不再有效。
 
-源码为 `domain/`，SQLite 业务结构在 `domain/schema.sql` 及迁移目录。管理试验与展柜指引口径见 [导览和交接](docs/visitor-flow.md)。种子初始化独立于现场记录。许可证见 [LICENSE](LICENSE)。
+源码为 `domain/`，SQLite 业务结构在 `domain/schema.sql` 及迁移目录。管理试验与展柜指引口径见 [导览和交接](docs/visitor-flow.md)。整厅展签俗名的拟印、付印与换版见 [展签俗名排印](docs/label-printing.md)。种子初始化独立于现场记录。许可证见 [LICENSE](LICENSE)。

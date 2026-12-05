@@ -4,7 +4,7 @@ from hashlib import sha256
 import json
 
 from runtime.errors import BusinessError
-from domain import glossary, museum_types as types
+from domain import glossary, label_print, museum_types as types
 from runtime.dispatch import canonical
 
 
@@ -114,7 +114,10 @@ def sign(conn, body, role):
         " VALUES(?,?,?,?,?)",
         (code, label_check, canonical(snapshot), len(accepted), current["content_digest"] if current else None),
     )
-    return checkout(conn, {"edition": code}, role)
+    retired = label_print.retire_unrecognized(conn, glossary.edition(conn, code))
+    result = checkout(conn, {"edition": code}, role)
+    result["labels_pending_replacement"] = retired
+    return result
 
 
 def handover_check(conn, body, _role):
